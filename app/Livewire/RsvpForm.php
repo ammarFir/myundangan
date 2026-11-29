@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 use App\Models\Tamu;
+use App\Models\Undangan;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -40,9 +41,21 @@ class RsvpForm extends Component
             ];
         }
 
+        public function adalahDemo(): bool {
+
+        $slugDemo = collect(config('temas.daftar'))->pluck('demo')->filter()->all();
+        return Undangan::where('id', $this->undanganId)->whereIn('slug', $slugDemo)->exists();
+
+        }
+
         //dipanggil saat tombol kirim di click
         public function kirim() {
             $this->validate();//jalankan validasi , berhenti kalau gagal
+
+            if ($this->adalahDemo()) {
+                $this->addError('nama', 'Ini hanya demo, data tidak akn disimpan');
+                return;
+            }
 
             //simpan data RSVP ke tabel tamu
             Tamu::create([

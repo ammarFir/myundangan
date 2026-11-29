@@ -24,6 +24,10 @@
             $musikSumber = $musikUrl;
         }
     }
+
+    if (request()->boolean('senyap')) {
+        $musikTipe = null;
+    }
 @endphp
 
 {{-- musik file audio: elemen tersembunyi tanpa controls, loop supaya lagu mengulang terus --}}

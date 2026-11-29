@@ -80,9 +80,7 @@
                     {{-- area tampilan: tingginya dikunci, isi yang melebihi dipotong (overflow-hidden) --}}
                     <div x-ref="area" class="overflow-hidden bg-white" :style="'height: ' + tinggiArea + 'px'">
                         {{-- iframe selebar lebarAsli lalu diperkecil; tingginya dibagi escala supaya setelah diperkecil pas memenuhi area --}}
-                        <iframe src="{{ $alamatDemo }}" title="Demo {{ $tema['nama'] }} versi web" loading="lazy"
-                            :style="'width: ' + lebarAsli + 'px; height: ' + (tinggiArea / escala) + 'px; transform: scale(' + escala + '); transform-origin: top left; border: 0;'">
-                        </iframe>
+                                                <iframe src="{{ $alamatDemo }}?senyap=1" title="Demo {{ $tema['nama'] }} versi web" loading="lazy"
                     </div>
                 </div>
             </div>
