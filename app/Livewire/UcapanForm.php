@@ -4,6 +4,7 @@ namespace App\Livewire;
 //define bahwa class ini berdaa di folder tsb
 
 use App\Models\Tamu;
+use App\Models\Undangan;
 //import model tamu , make table  yg kayak rsvp
 use Livewire\Component;
 //ucapan form nanti akan jadi livewire component
@@ -44,6 +45,15 @@ class UcapanForm extends Component
         ];
     }
 
+    protected function adalahDemo(): bool {
+ 
+    //kumpulkan semua slug demo dari config , buang yg kosong
+    $slugDemo = collect(config('temas.daftar'))->pluck('demo')->filter()->all();
+
+    //cek apakah undangan ini punya salah 1 slug
+    return Undangan::where('id', $this->undanganId)->whereIn('slug', $slugDemo)->exists();
+    }
+
     public function kirim (){
         //dijalankan ketika user mengirim ucapan 
         // $this : objetc ucapan form ini tolong jalankan validate()
@@ -51,6 +61,13 @@ class UcapanForm extends Component
         //kalau berhasil lanjut ke tamu create
         //simpan data ucapan ke tabel tamus
         //kehadiran & jumlah orang sengaja diisi , karena ini bukan form rsvp
+
+        if($this->adalahDemo()) {
+            $this->addError('nama', 'Ini hanya demo, data tidak disimpan');
+            return;
+        }
+
+
         Tamu::create([
             'undangan_id' => $this->undanganId,
             //ambil id dari property component
