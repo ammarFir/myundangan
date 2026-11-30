@@ -143,7 +143,7 @@
         @endif
 
 
-        {{-- section mempelai, tampil kalau salah satu nama lengkap ada isinya --}}
+               {{-- section mempelai, tampil kalau salah satu nama lengkap ada isinya --}}
         @if ($undangan->nama_lengkap_pria || $undangan->nama_lengkap_wanita)
             <div class="max-w-md px-4 py-16 mx-auto text-center border-t border-gray-100">
                 <h2 class="mb-10 font-serif text-2xl font-bold text-gray-900">Mempelai</h2>
@@ -171,10 +171,11 @@
                                 <p class="text-sm text-gray-500">{{ $undangan->orang_tua_pria }}</p>
                             @endif
 
+                            {{-- &#64; = simbol @ versi aman di Blade; ltrim membuang @ kalau user sudah mengetiknya --}}
                             @if ($undangan->instagram_pria)
                                 <a href="https://instagram.com/{{ ltrim($undangan->instagram_pria, '@') }}"
                                     target="_blank" class="inline-block mt-2 text-sm text-gray-900 underline">
-                                    @{{ ltrim($undangan->instagram_pria, '@') }}
+                                    &#64;{{ ltrim($undangan->instagram_pria, '@') }}
                                 </a>
                             @endif
                         </div>
@@ -203,7 +204,7 @@
                             @if ($undangan->instagram_wanita)
                                 <a href="https://instagram.com/{{ ltrim($undangan->instagram_wanita, '@') }}"
                                     target="_blank" class="inline-block mt-2 text-sm text-gray-900 underline">
-                                    @{{ ltrim($undangan->instagram_wanita, '@') }}
+                                    &#64;{{ ltrim($undangan->instagram_wanita, '@') }}
                                 </a>
                             @endif
                         </div>
@@ -211,10 +212,6 @@
 
                 </div>
             </div>
-
-
-
-            
         @endif
 
                 {{-- section love story, cuma tampil kalau undangan punya minimal 1 momen --}}
