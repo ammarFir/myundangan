@@ -6,5 +6,5 @@ return [
     'atas_nama' => 'Muhammad Ammar Firdaus',
 
     'qris' => '',
-    'whatsapp' => '0882022386151'
+    'whatsapp' => '62882022386151'
 ];
