@@ -481,7 +481,14 @@
                     <li><a href="#faq" class="hover:text-white">FAQ</a></li>
                     <li><a href="#" class="hover:text-white">Syarat & Ketentuan</a></li>
                     <li><a href="#" class="hover:text-white">Kebijakan Privasi</a></li>
-                    <li><a href="#" class="hover:text-white">Hubungi Kami</a></li>
+                    
+                    {{-- link whatsapp , cuma tampil kalau nomornya diisi di config pembayaran --}}
+                    @if (config('pembayaran.whatsapp'))
+                    <li>
+                        <a href="https://wa.me/{{config('pembayaran.whatsapp') }}" target="_blank" rel="noopener"
+                        class="hover:text-white">Hubungi Kami</a>
+                    </li>
+                    @endif
                 </ul>
             </div>
 
