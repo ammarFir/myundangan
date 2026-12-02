@@ -479,8 +479,8 @@
                 <h4 class="text-sm font-semibold text-white">Informasi</h4>
                 <ul class="mt-4 space-y-3 text-sm">
                     <li><a href="#faq" class="hover:text-white">FAQ</a></li>
-                    <li><a href="#" class="hover:text-white">Syarat & Ketentuan</a></li>
-                    <li><a href="#" class="hover:text-white">Kebijakan Privasi</a></li>
+                                       <li><a href="{{ route('syarat') }}" class="hover:text-white">Syarat & Ketentuan</a></li>
+                    <li><a href="{{ route('privasi') }}" class="hover:text-white">Kebijakan Privasi</a></li>
                     
                     {{-- link whatsapp , cuma tampil kalau nomornya diisi di config pembayaran --}}
                     @if (config('pembayaran.whatsapp'))

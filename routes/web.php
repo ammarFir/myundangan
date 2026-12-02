@@ -23,6 +23,9 @@ Route::get('/u/{slug}', [UndanganPublicController::class, 'show'])->name('undang
 
 //halman demo tema (kiri web , kanan hp)
 Route::get('/demo/{tema}', [DemoTemaController::class, 'show'])->name('demo.show');
+Route::view('/syarat-dan-ketentuan', 'halaman.syarat')->name('syarat');
+Route::view('/kebijakan-privasi', 'halaman.privasi')->name('privasi');
+
 
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
