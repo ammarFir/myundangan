@@ -25,7 +25,7 @@ return [
         'view' => 'temas.floral.show',
         'thumbnail' => 'images/temas/floral.png',
         'demo' => 'demo-floral'
-    ]
+    ],
 
         'islamic-emerald' => [
         'nama' => 'Islamic Emerald',
