@@ -27,6 +27,14 @@ return [
         'demo' => 'demo-floral'
     ]
 
+        'islamic-emerald' => [
+        'nama' => 'Islamic Emerald',
+        'deskripsi' => 'Tema Islami gelap dengan lengkung mihrab dan ornamen geometri emas.',
+        'view' => 'temas.islamic-emerald.show',
+        'thumbnail' => '', // diisi nanti di langkah thumbnail
+        'demo' => 'demo-islamic-emerald',
+    ],
+
     
 ],
 ];
