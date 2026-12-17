@@ -1,6 +1,4 @@
-{{-- satu elemen root wajib untuk komponen Livewire --}}
 <div>
-    {{-- kalau sudah kirim, tampilkan terima kasih dan sembunyikan form --}}
     @if ($sudahKirim)
         <p>Terima kasih, konfirmasimu sudah kami terima.</p>
     @else
@@ -22,5 +20,3 @@
         </form>
     @endif
 </div>
-
-<iframe>
