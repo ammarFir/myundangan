@@ -65,6 +65,8 @@
             </div>
         </div>
 
+        <div class=""></div>
+
         {{-- HERO sementara --}}
         <div class="flex items-center justify-center min-h-screen text-center" style="background: #0f3d2e;">
             <h2>{{ $undangan->nama_pria }} & {{ $undangan->nama_wanita }}</h2>
