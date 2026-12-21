@@ -127,6 +127,8 @@
             </div>
         @endif
 
+        <div class=""></div>
+
         {{-- RSVP dengan tampilan milik tema --}}
         <livewire:rsvp-form :undanganId="$undangan->id" tampilan="temas.islamic-emerald.rsvp" />
 
