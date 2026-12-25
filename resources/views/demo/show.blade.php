@@ -80,7 +80,10 @@
                     {{-- area tampilan: tingginya dikunci, isi yang melebihi dipotong (overflow-hidden) --}}
                     <div x-ref="area" class="overflow-hidden bg-white" :style="'height: ' + tinggiArea + 'px'">
                         {{-- iframe selebar lebarAsli lalu diperkecil; tingginya dibagi escala supaya setelah diperkecil pas memenuhi area --}}
-                                                <iframe src="{{ $alamatDemo }}?senyap=1" title="Demo {{ $tema['nama'] }} versi web" loading="lazy"
+                        <iframe src="{{ $alamatDemo }}?senyap=1" title="Demo {{ $tema['nama'] }} versi web" loading="lazy"
+                            class="border-0"
+                            onload="sembunyikanScrollbar(this)"
+                            :style="'width: ' + lebarAsli + 'px; height: ' + (tinggiArea / escala) + 'px; transform: scale(' + escala + '); transform-origin: top left;'"></iframe>
                     </div>
                 </div>
             </div>
@@ -96,11 +99,26 @@
                     {{-- layar HP: iframe memenuhi seluruh layar, lebarnya otomatis 316px jadi tema memakai layout HP --}}
                     <div class="relative w-full h-full rounded-[2.25rem] overflow-hidden bg-white">
                         <iframe src="{{ $alamatDemo }}" title="Demo {{ $tema['nama'] }} versi HP"
-                            class="w-full h-full border-0"></iframe>
+                            class="w-full h-full border-0"
+                            onload="sembunyikanScrollbar(this)"></iframe>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
+    {{-- sembunyikan scrollbar di dalam iframe (satu origin). scroll tetap jalan, cuma bar-nya tidak tampak --}}
+    <script>
+        function sembunyikanScrollbar(iframe) {
+            try {
+                const doc = iframe.contentDocument || iframe.contentWindow.document;
+                if (!doc || doc.getElementById('sembunyi-scrollbar')) return;
+                const style = doc.createElement('style');
+                style.id = 'sembunyi-scrollbar';
+                style.textContent = '::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}html,body{scrollbar-width:none!important;-ms-overflow-style:none!important}';
+                doc.head.appendChild(style);
+            } catch (e) { /* biarkan gagal diam-diam kalau beda origin */ }
+        }
+    </script>
 
 @endsection
