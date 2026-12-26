@@ -35,6 +35,16 @@ return [
         'demo' => 'demo-islamic-emerald',
     ],
 
+
+
+    'taman-bergerak' => [
+        'nama' => 'Taman Bergerak',
+        'deskripsi' => 'Tema taman terang dengan bunga, kupu-kupu, awan, lebah, dan elemen bergerak di setiap section.',
+        'view' => 'temas.taman-bergerak.show',
+        'thumbnail' => '',
+        'demo' => 'demo-taman-bergerak',
+    ]
+
     
 ],
 ];
