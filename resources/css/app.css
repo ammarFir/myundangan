@@ -1,3 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* pindai seluruh file Blade di folder views (termasuk tema baru) */
+@source "../views";
