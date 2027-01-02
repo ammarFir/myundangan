@@ -786,6 +786,10 @@
             </div>
         @endif
 
+    <div>
+        
+    </div>
+
         {{-- RSVP & Ucapan --}}
         <livewire:rsvp-form :undanganId="$undangan->id" tampilan="temas.taman-bergerak.rsvp" />
         <livewire:ucapan-form :undanganId="$undangan->id" tampilan="temas.taman-bergerak.ucapan" />
